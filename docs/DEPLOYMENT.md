@@ -73,6 +73,13 @@ env:
 ## SPA 路由處理
 
 專案使用 Vue Router history mode。GitHub Pages 不會自動把 `/equipment/EQ-1001` 這種深層路由導回 `index.html`。
+Vue Router 必須使用 Vite 的 base path：
+
+```ts
+createWebHistory(import.meta.env.BASE_URL)
+```
+
+如果只使用 `createWebHistory()`，部署在 `/repo-name/` 子路徑時，Vue Router 會把 repo name 當成 route path，造成畫面空白或路由不匹配。
 
 因此 `vite.config.ts` 會在 build 後複製：
 
@@ -93,5 +100,6 @@ dist/index.html -> dist/404.html
 
 - GitHub Docs: Using custom workflows with GitHub Pages
 - GitHub Docs: Configuring a publishing source for GitHub Pages
+
 
 
