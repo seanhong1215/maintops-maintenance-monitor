@@ -72,16 +72,15 @@ env:
 
 ## SPA 路由處理
 
-專案使用 Vue Router history mode。GitHub Pages 不會自動把 `/equipment/EQ-1001` 這種深層路由導回 `index.html`。
-Vue Router 必須使用 Vite 的 base path：
+專案使用 Vue Router hash mode。GitHub Pages project site 對深層路由不會穩定套用 repository 內的 `404.html`，因此本專案使用 hash routing：
 
 ```ts
-createWebHistory(import.meta.env.BASE_URL)
+createWebHashHistory(import.meta.env.BASE_URL)
 ```
 
-如果只使用 `createWebHistory()`，部署在 `/repo-name/` 子路徑時，Vue Router 會把 repo name 當成 route path，造成畫面空白或路由不匹配。
+部署後網址會是 `https://username.github.io/repo-name/#/dashboard`。hash 後方的 route 不會送到 GitHub Pages server，因此重新整理與直接分享網址都能穩定進入 SPA。
 
-因此 `vite.config.ts` 會在 build 後複製：
+`vite.config.ts` 仍會在 build 後複製：
 
 ```text
 dist/index.html -> dist/404.html
@@ -92,7 +91,7 @@ dist/index.html -> dist/404.html
 ## 常見問題
 
 - 空白頁或 CSS/JS 404：通常是 Vite `base` 路徑不正確，確認 Pages URL 是 project site 還是根站。
-- 重新整理深層路由後 404：確認 build output 有 `dist/404.html`。
+- 重新整理深層路由後 404：請使用 hash URL，例如 `/#/equipment`；若使用 history mode，需確認 build output 有 `dist/404.html`。
 - Actions 沒有部署：確認 repository Pages Source 已設為 `GitHub Actions`，且 workflow 有 `pages: write`、`id-token: write` 權限。
 - `npm ci` 失敗：確認 `package-lock.json` 已提交，且本機先跑過 `npm install` 或 `npm run build`。
 
@@ -100,6 +99,8 @@ dist/index.html -> dist/404.html
 
 - GitHub Docs: Using custom workflows with GitHub Pages
 - GitHub Docs: Configuring a publishing source for GitHub Pages
+
+
 
 
 
